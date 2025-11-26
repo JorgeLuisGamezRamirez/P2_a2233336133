@@ -1,11 +1,123 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📦 Asignación 2: Capa de Persistencia Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 🎯 Descripción del Proyecto
+
+Esta es la **Asignación 2** del curso, enfocada en la implementación de la capa de persistencia de datos en Laravel. El proyecto demuestra el uso de migraciones, modelos Eloquent, seeders y vistas dinámicas para gestionar un catálogo de productos.
+
+## ✨ Características Implementadas
+
+- ✅ **Base de datos SQLite** configurada
+- ✅ **Migración** para tabla `productos` con campos: nombre, descripción y precio
+- ✅ **Modelo Eloquent** `Producto` para interacción ORM
+- ✅ **Seeder** con 4 productos de ejemplo
+- ✅ **Controlador** `ProductoController` con método `index()`
+- ✅ **Ruta** `/productos` configurada
+- ✅ **Vista Blade** con bucle `@foreach` para mostrar productos
+- ✅ **Diseño responsivo** y navegación intuitiva
+
+## 📋 Estructura del Proyecto
+
+```
+├── app/
+│   ├── Http/Controllers/
+│   │   └── ProductoController.php      # Controlador principal
+│   └── Models/
+│       └── Producto.php                # Modelo Eloquent
+├── database/
+│   ├── migrations/
+│   │   └── create_productos_table.php  # Migración de productos
+│   └── seeders/
+│       └── ProductoSeeder.php          # Datos de prueba
+├── resources/views/
+│   ├── productos/
+│   │   └── index.blade.php             # Vista de productos
+│   └── welcome.blade.php               # Página de inicio
+└── routes/
+    └── web.php                         # Definición de rutas
+```
+
+## 🚀 Instalación y Configuración
+
+### Requisitos Previos
+- PHP >= 8.2
+- Composer
+- SQLite (incluido en PHP)
+
+### Pasos de Instalación
+
+1. **Clonar el repositorio**
+```bash
+git clone [URL_DEL_REPOSITORIO]
+cd p2_a2233336133
+```
+
+2. **Instalar dependencias**
+```bash
+composer install
+```
+
+3. **Configurar el entorno**
+```bash
+# Copiar archivo de configuración
+cp .env.example .env
+
+# Generar clave de aplicación
+php artisan key:generate
+```
+
+4. **Configurar base de datos**
+```bash
+# Crear archivo de base de datos SQLite
+touch database/database.sqlite
+
+# Ejecutar migraciones
+php artisan migrate
+```
+
+5. **Poblar datos de prueba**
+```bash
+php artisan db:seed --class=ProductoSeeder
+```
+
+6. **Iniciar servidor de desarrollo**
+```bash
+php artisan serve
+```
+
+## 🌐 Navegación
+
+- **Página principal**: `http://127.0.0.1:8000`
+- **Lista de productos**: `http://127.0.0.1:8000/productos`
+
+## 📊 Base de Datos
+
+### Tabla `productos`
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| `id` | BIGINT | Clave primaria auto-incremental |
+| `nombre` | VARCHAR(255) | Nombre del producto |
+| `descripcion` | TEXT | Descripción detallada |
+| `precio` | DECIMAL(8,2) | Precio del producto |
+| `created_at` | TIMESTAMP | Fecha de creación |
+| `updated_at` | TIMESTAMP | Fecha de actualización |
+
+### Datos de Ejemplo
+- Laptop Gamer Pro ($1,250.99)
+- Mouse Ergonómico ($25.50)
+- Monitor 4K Curvo ($459.00)
+- Teclado Mecánico RGB ($75.95)
+
+## 🔧 Tecnologías Utilizadas
+
+- **Framework**: Laravel 11.x
+- **Base de datos**: SQLite
+- **Frontend**: Blade Templates, CSS3
+- **Backend**: PHP 8.2+
+- **ORM**: Eloquent
+
+## 📸 Capturas de Pantalla
+
+Las capturas de pantalla del funcionamiento se encuentran en el archivo `Documentacion_Asignacion2.pdf` incluido en este repositorio.
 
 ## About Laravel
 
